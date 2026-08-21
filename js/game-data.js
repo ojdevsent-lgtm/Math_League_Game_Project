@@ -1,0 +1,8 @@
+export const WORLDS=[{id:'number-valley',name:'Number Valley',subtitle:'Foundations of arithmetic',status:'available',spawn:{x:0,z:8},zones:['Learning Village','Crystal Forest','Number River','Challenge Canyon','Final Gate']},{id:'geometry-city',name:'Geometry City',subtitle:'Shapes, angles and space',status:'locked'},{id:'fraction-isles',name:'Fraction Isles',subtitle:'Fractions, ratios and proportion',status:'locked'},{id:'algebra-kingdom',name:'Algebra Kingdom',subtitle:'Patterns, expressions and equations',status:'locked'},{id:'maths-arena',name:'Maths Arena',subtitle:'Mixed mastery challenges',status:'locked'}];
+export const QUESTION_BANK={1:[['12 + 8 = ?',18,20,22,24,20],['15 − 7 = ?',6,7,8,9,8],['5 × 4 = ?',15,20,25,30,20],['36 ÷ 6 = ?',4,5,6,7,6]],2:[['27 + 35 = ?',52,62,72,82,62],['9 × 7 = ?',54,63,72,81,63],['84 ÷ 7 = ?',10,11,12,13,12],['25% of 40 = ?',5,10,15,20,10]],3:[['3/4 of 20 = ?',10,12,15,18,15],['12² = ?',124,144,164,184,144],['2.5 × 4 = ?',8,9,10,12,10],['120 ÷ 0.5 = ?',60,120,180,240,240]]};
+export const STORAGE_KEY='maths-league-3d-profile-v1';
+export function createProfile(){return {name:'Player',xp:0,coins:0,streak:0,level:1,completedChallenges:0,completedWorlds:[],achievements:[],checkpoint:8,unlockedWorlds:['number-valley'],customization:{body:0x3458d4}}}
+export function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return saved?{...createProfile(),...saved}:createProfile()}catch{return createProfile()}}
+export function saveProfile(profile){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profile))}catch{}}
+export function xpForLevel(level){return 150+(level-1)*100}
+export function questionsFor(level){return QUESTION_BANK[Math.min(3,Math.max(1,level))]}
