@@ -4,7 +4,10 @@ const advanced=()=>{const a=10+Math.floor(Math.random()*90),b=2+Math.floor(Math.
 const mastery=()=>{const type=Math.floor(Math.random()*4);if(type===0){const n=2+Math.floor(Math.random()*9);return [`${n}² = ?`,n*n,n*n+2,n*n-2,n*n+10,n*n]}if(type===1){const d=2+Math.floor(Math.random()*8),n=2+Math.floor(Math.random()*10);return [`${d}/${d*2} of ${n*2} = ?`,n,n+2,n-2,n*2,n]}if(type===2){const n=2+Math.floor(Math.random()*8);return [`${n}/4 + ${n}/4 = ?`,n/2,n/4,n,n/2+1,n/2]}const x=2+Math.floor(Math.random()*8);return [`${x}.5 × 2 = ?`,x*2+1,x+1,x*2,x*2+2,x*2+1]};
 export function generateQuestion(level){const tier=Math.min(3,Math.max(1,Math.ceil(level/2)));return tier===1?arithmetic():tier===2?advanced():mastery()}
 export const STORAGE_KEY='maths-league-3d-profile-v1';
-export function createProfile(){return {name:'Player',xp:0,coins:0,streak:0,level:1,completedChallenges:0,completedWorlds:[],achievements:[],checkpoint:8,unlockedWorlds:['number-valley'],customization:{body:0x3458d4}}}
-export function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return saved?{...createProfile(),...saved}:createProfile()}catch{return createProfile()}}
+export function createProfile(){return {name:'Player',xp:0,coins:0,streak:0,level:1,completedChallenges:0,completedWorlds:[],achievements:[],daily:{date:'',challenges:0,xp:0},checkpoint:8,unlockedWorlds:['number-valley'],customization:{body:0x3458d4}}}
+export function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return saved?{...createProfile(),...saved,daily:{...createProfile().daily,...(saved.daily||{})}}:createProfile()}catch{return createProfile()}}
 export function saveProfile(profile){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profile))}catch{}}
 export function xpForLevel(level){return 150+(level-1)*100}
+export function dayKey(){const d=new Date();return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`}
+export function ensureDaily(profile){const key=dayKey();if(profile.daily.date!==key)profile.daily={date:key,challenges:0,xp:0};return profile}
+export const ACHIEVEMENTS=[{id:'first-solve',name:'First Solve',desc:'Answer your first challenge correctly.',icon:'🎯'},{id:'streak-5',name:'Hot Streak',desc:'Reach a 5-answer streak.',icon:'🔥'},{id:'coin-50',name:'Treasure Hunter',desc:'Collect 50 coins.',icon:'🪙'},{id:'level-5',name:'Rising Mathematician',desc:'Reach level 5.',icon:'⭐'},{id:'world-1',name:'Valley Master',desc:'Complete Number Valley.',icon:'🏆'}];
