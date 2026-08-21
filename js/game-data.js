@@ -5,4 +5,4 @@ export function createProfile(){return {name:'Player',xp:0,coins:0,streak:0,leve
 export function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return saved?{...createProfile(),...saved}:createProfile()}catch{return createProfile()}}
 export function saveProfile(profile){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profile))}catch{}}
 export function xpForLevel(level){return 150+(level-1)*100}
-export function questionsFor(level){return QUESTION_BANK[Math.min(3,Math.max(1,level))]}
+export function questionsFor(level){const tier=Math.min(3,Math.max(1,Math.ceil(level/2)));return QUESTION_BANK[tier]}
