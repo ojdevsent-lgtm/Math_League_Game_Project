@@ -1,14 +1,49 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#07111f">
+  <title>Maths League 3D — Number Valley</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-  
-</body>
+  <main id="game-shell">
+    <div id="hud" aria-live="polite">
+      <div class="brand">MATHS <span>LEAGUE</span> 3D</div>
+      <div class="stats">
+        <span>⭐ <b id="xp">0</b> XP</span>
+        <span>🪙 <b id="coins">0</b></span>
+        <span>🔥 <b id="streak">0</b></span>
+      </div>
+    </div>
 
+    <div id="mission">
+      <small>NUMBER VALLEY</small>
+      <strong id="mission-text">Reach the glowing maths gate.</strong>
+    </div>
+
+    <div id="question-card" class="hidden" role="dialog" aria-modal="true" aria-labelledby="question-title">
+      <div class="question-kicker">MATH CHALLENGE</div>
+      <h1 id="question-title">Solve the challenge</h1>
+      <p id="question-text">12 + 8 = ?</p>
+      <div id="answers" class="answers"></div>
+      <p id="feedback" class="feedback" aria-live="assertive"></p>
+    </div>
+
+    <div id="touch-controls" aria-label="Movement controls">
+      <button data-move="forward" aria-label="Move forward">▲</button>
+      <div>
+        <button data-move="left" aria-label="Move left">◀</button>
+        <button data-move="back" aria-label="Move backward">▼</button>
+        <button data-move="right" aria-label="Move right">▶</button>
+      </div>
+    </div>
+
+    <div id="loading">Loading Number Valley…</div>
+    <div id="game-message" class="hidden"></div>
+  </main>
+
+  <script type="module" src="js/script.js"></script>
+</body>
 </html>
